@@ -1,0 +1,268 @@
+# Veil Shader Support
+
+Veil adds a custom shader format that supports all OpenGl shader stages. It also has additional features that make
+shaders more data-driven.
+
+# Defining Shaders
+
+Shader programs are located in `assets/modid/pinwheel/shaders/program`. These are used as actual shader programs that
+can be used during runtime.
+
+Shader includes are located in `assets/modid/pinwheel/shaders/include`. These are glsl source files, but they cannot be
+used as programs. Instead, they can be referenced in shader programs to share code between multiple shader programs.
+
+# Programs
+
+Shader programs define what shader stages should be used, what definitions to have, and what textures to bind. Compute
+shaders are
+supported, but must be called from Java
+code. See [glDispatchCompute](https://docs.gl/gl4/glDispatchCompute) for more information.
+
+### Syntax
+
+```json
+{
+  "vertex": "modid:shaderid",
+  "tesselation_control": "modid:shaderid",
+  "tesselation_evaluation": "modid:shaderid",
+  "geometry": "modid:shaderid",
+  "fragment": "modid:shaderid",
+  "compute": "modid:shaderid",
+  "definitions": [
+    "foo",
+    "bar",
+    {
+      "defaultValue": 4
+    }
+  ],
+  "textures": {
+    "LocationTexture": "veil:textures/gui/item_shadow.png",
+    "AlternateLocationTexture": {
+      "type": "location",
+      "location": "minecraft:textures/atlas/particles.png"
+    },
+    "ExampleFramebuffer": {
+      "type": "framebuffer",
+      "name": "veil:deferred",
+      "sampler": 4
+    },
+    "ExampleFramebufferColor": {
+      "type": "framebuffer",
+      "name": "veil:deferred"
+    },
+    "ExampleFramebufferDepth": {
+      "type": "framebuffer",
+      "name": "veil:deferred:depth"
+    }
+  }
+}
+```
+
+Each shader stage has a different file extension to allow each stage to share the same name as the shader. The only
+exception is include shaders which always use `.glsl` as the file extension.
+
+| Shader Stage           | Extension |
+|------------------------|-----------|
+| Vertex                 | `.vsh`    |
+| Tesselation Control    | `.tcsh`   |
+| Tesselation Evaluation | `.tesh`   |
+| Geometry               | `.gsh`    |
+| Fragment               | `.fsh`    |
+| Compute                | `.csh`    |
+
+# Includes
+
+Include shaders define extra shader code that can be imported into programs and other includes. Included shaders are
+allowed to include code from other include shaders as long as there are no circular references.
+
+### Example
+
+```glsl
+#include domain:includeid
+
+out vec4 fragColor;
+
+void main() {
+    fragColor = vec4(1, 0, 1, 1);
+}
+```
+
+### Double Include Example
+
+`assets/veil/pinwheel/shaders/include/foo.glsl`
+
+```glsl
+vec3 foo(vec4 color) {
+    return color.rgb;
+}
+```
+
+`assets/veil/pinwheel/shaders/include/bar.glsl`
+
+```glsl
+#include veil:foo
+
+vec3 bar(vec4 color) {
+    return foo(color) / 2.0;
+}
+```
+
+# Definitions
+
+This allows shaders to use flags specified in Java code. Values can be defined by
+calling `VeilRenderSystem.renderer().getDefinitions().define()`. Any shader that depends on a value will be
+automatically recompiled when the value updates or is removed. Each definition is inserted as a `#define name value` in
+shader code at the top of the file.
+
+If a default value is specified, then that value will be used if no definition is specified in Java code.
+
+## Global Definitions
+
+Global definitions are similar to regular definitions, but they are added to all shaders and do not schedule a shader
+recompile when changed. They should be set to constants defined in Java code.
+
+### Syntax
+
+```json
+{
+  "definitions": [
+    "foo",
+    "bar",
+    {
+      "defaultValue": 4
+    }
+  ]
+}
+```
+
+### Example
+
+`assets/veil/pinwheel/shaders/program/example.json`
+
+```json
+{
+  "vertex": "example",
+  "fragment": "example",
+  "definitions": [
+    "example_definition"
+  ]
+}
+```
+
+`Foo.java`
+
+```java
+import foundry.veil.render.pipeline.VeilRenderSystem;
+import foundry.veil.render.pipeline.VeilRenderer;
+import foundry.veil.render.shader.definition.ShaderPreDefinitions;
+import foundry.veil.render.shader.program.ShaderProgram;
+import net.minecraft.resources.ResourceLocation;
+
+public class Foo {
+
+    private static final ResourceLocation SHADER_ID = new ResourceLocation("veil", "example");
+
+    // Some event fired before rendering
+    public static void onPreRender() {
+        VeilRenderer renderer = VeilRenderSystem.renderer();
+        ShaderPreDefinitions definitions = renderer.getDefinitions();
+
+        // This adds #define EXAMPLE_DEFINITION to all shaders that depend on it
+        definitions.define("example_definition");
+    }
+}
+```
+
+# Textures
+
+All shader programs can define an arbitrary number of textures. There are currently two supported texture sources:
+
+- Locations
+- Framebuffers
+
+The name used as the key in the json is bound to the uniform name in the shader files.
+
+## Locations
+
+This will use the name of any registered texture in `TextureManager` or load a texture from file if it does not exist.
+This works exactly like binding any other texture in Minecraft:
+
+```java
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
+
+public class Foo {
+
+    public void render() {
+        RenderSystem.setShaderTexture(0, new ResourceLocation(InventoryMenu.BLOCK_ATLAS));
+    }
+}
+```
+
+## Framebuffers
+
+This uses textures defined in framebuffers as texture sources. Since framebuffers can have multiple attachments, there
+is an optional parameter defining what sampler to use. If the specified sampler doesn't exist or is not a texture
+attachment, then no texture is bound.
+
+Using `:depth` at the end of the name will use the depth attachment. If the framebuffer doesn't have a depth attachment,
+then no texture is bound.
+
+See [Framebuffer.md](Framebuffer.md) for more information about framebuffers.
+
+### Syntax
+
+```json
+{
+  "textures": {
+    "LocationTexture": "veil:textures/gui/item_shadow.png",
+    "AlternateLocationTexture": {
+      "type": "location",
+      "location": "minecraft:textures/atlas/particles.png"
+    },
+    "ExampleFramebuffer": {
+      "type": "framebuffer",
+      "name": "veil:deferred",
+      "sampler": 4
+    },
+    "ExampleFramebufferColor": {
+      "type": "framebuffer",
+      "name": "veil:deferred"
+    },
+    "ExampleFramebufferDepth": {
+      "type": "framebuffer",
+      "name": "veil:deferred:depth"
+    }
+  }
+}
+```
+
+### Example
+
+`assets/veil/pinwheel/shaders/program/example.json`
+
+```json
+{
+  "vertex": "example",
+  "fragment": "example",
+  "textures": {
+    "CustomTexture": "veil:textures/gui/item_shadow.png"
+  }
+}
+```
+
+`assets/veil/pinwheel/shaders/program/example.fsh`
+
+```glsl
+uniform sampler2D CustomTexture;
+
+in vec2 texCoord;
+
+out vec4 fragColor;
+
+void main() {
+    fragColor = texture(CustomTexture, texCoord);
+}
+```
