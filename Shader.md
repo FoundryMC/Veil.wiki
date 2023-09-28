@@ -210,7 +210,7 @@ attachment, then no texture is bound.
 Using `:depth` at the end of the name will use the depth attachment. If the framebuffer doesn't have a depth attachment,
 then no texture is bound.
 
-See [Framebuffer.md](Framebuffer.md) for more information about framebuffers.
+See the [framebuffer documentation](Framebuffer) for more information.
 
 ### Syntax
 
