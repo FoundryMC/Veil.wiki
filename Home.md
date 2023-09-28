@@ -11,7 +11,7 @@ main pinwheel folder.
 - [Animations](Animations)
 - [In-world Tooltips](https://github.com/FoundryMC/Veil/wiki/In%E2%80%90world-Tooltips)
 - [Colors](Colors)
-- [Color Themes](Color Themes)
+- [Color Themes](https://github.com/FoundryMC/Veil/wiki/Color-Themes)
 - [Easings](Easings)
 - [Poses and custom code-based Animations](Poses and custom code-based Animations)
 - [Helpers](Helpers)
