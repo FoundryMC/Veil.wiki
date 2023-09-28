@@ -4,7 +4,7 @@ Veil provides a very basic Vec3 animation keyframing system. By creating a list 
 Keyframs are the core to Veil's animation system, even though they are extremely simple. Keyframes require a Position (Vec3), Rotation (Vec3), Scale (Vec3), Duration (in ticks) and an Easing.
 
 ## Paths
-Path's are Veil's approach at an `Animation Timeline`. Paths store a list of keyframes, populate the filler frames, and provide methods to get needed information from the current/next/past frames.
+Paths are Veil's approach at an `Animation Timeline`. Paths store a list of keyframes, populate the filler frames, and provide methods to get needed information from the current/next/past frames.
 
 To create a Path, you must supply with a list of Frames (usually Keyframes), a boolean for whether or not to loop the animation, and optionally a boolean on whether or not to use Bézier interpolation when creating the filler frames.
 
