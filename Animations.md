@@ -29,3 +29,5 @@ public void render(MyBlockEntity blockEntity, ...) {
    //...
 }
 ```
+
+Bézier interpolation uses a cubic Bézier curve. [See the math here](https://github.com/FoundryMC/Veil/blob/main/Common/src/main/java/foundry/veil/anim/Frame.java#L40)
