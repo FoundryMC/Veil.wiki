@@ -9,7 +9,7 @@ main pinwheel folder.
 - [Custom Framebuffers](Framebuffer)
 - [Post-Processing](PostProcessing)
 - [Animations](Animations)
-- [In-world Tooltips](In-world Tooltips)
+- [In-world Tooltips](https://github.com/FoundryMC/Veil/wiki/In%E2%80%90world-Tooltips)
 - [Colors](Colors)
 - [Color Themes](Color Themes)
 - [Easings](Easings)
