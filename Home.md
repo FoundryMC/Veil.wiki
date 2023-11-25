@@ -9,7 +9,7 @@ main pinwheel folder.
 - [Custom Framebuffers](Framebuffer)
 - [Post-Processing](PostProcessing)
 - [Animations](Animations)
-- [In-world Tooltips](In-world-Tooltips)
+- [In-world Tooltips](In‐world-Tooltips)
 - [Colors](Colors)
 - [Color Themes](Color-Themes)
 - [Easings](Easings)
