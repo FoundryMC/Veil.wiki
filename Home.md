@@ -5,6 +5,7 @@ main pinwheel folder.
 
 # Veil Features
 
+- [Shader Modifications](ShaderModification)
 - [Custom Shaders](Shader)
 - [Custom Framebuffers](Framebuffer)
 - [Post-Processing](PostProcessing)
