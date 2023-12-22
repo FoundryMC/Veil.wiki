@@ -5,22 +5,23 @@ main pinwheel folder.
 
 # Veil Features
 
-- [Shader Modifications](ShaderModification)
-- [Custom Shaders](Shader)
-- [Custom Framebuffers](Framebuffer)
-- [Post-Processing](PostProcessing)
-- [Animations](Animations)
-- [In-world Tooltips](InWorldTooltips)
-- [Colors](Colors)
-- [Easings](Easings)
-- [Poses and custom code-based Animations](Poses)
+- [Veil Events](Events.md)
+- [Shader Modifications](ShaderModification.md)
+- [Custom Shaders](Shader.md)
+- [Custom Framebuffers](Framebuffer.md)
+- [Post-Processing](PostProcessing.md)
+- [Animations](Animations.md)
+- [In-world Tooltips](InWorldTooltips.md)
+- [Colors](Colors.md)
+- [Easings](Easings.md)
+- [Poses and custom code-based Animations](Poses.md)
 
-# Helpers
+[//]: # (# Helpers)
 
-Veil provides a few helper classes, some specific to rendering and others just general
-math.
+[//]: # (Veil provides a few helper classes, some specific to rendering and others just general)
+[//]: # (math.)
 
-- [BasicGeomHelper](https://github.com/FoundryMC/Veil/blob/main/Common/src/main/java/foundry/veil/helper/BasicGeomHelper.java)
-  provides simple methods to render arbitrary geometric shapes easily.
-- [SpaceHelper](https://github.com/FoundryMC/Veil/blob/main/Common/src/main/java/foundry/veil/helper/SpaceHelper.java)
-  provides helper methods when dealing with coordinate spaces, giving methods to convert between them.
+[//]: # (- [BasicGeomHelper]&#40;https://github.com/FoundryMC/Veil/blob/main/Common/src/main/java/foundry/veil/helper/BasicGeomHelper.java&#41;)
+[//]: # (  provides simple methods to render arbitrary geometric shapes easily.)
+[//]: # (- [SpaceHelper]&#40;https://github.com/FoundryMC/Veil/blob/main/Common/src/main/java/foundry/veil/helper/SpaceHelper.java&#41;)
+[//]: # (  provides helper methods when dealing with coordinate spaces, giving methods to convert between them.)
