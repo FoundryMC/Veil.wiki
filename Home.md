@@ -9,6 +9,7 @@ main pinwheel folder.
 - [Shader Modifications](ShaderModification.md)
 - [Custom Shaders](Shader.md)
 - [Custom Framebuffers](Framebuffer.md)
+- [OpenCL](OpenCL.md)
 - [Post-Processing](PostProcessing.md)
 - [Animations](Animations.md)
 - [In-world Tooltips](InWorldTooltips.md)
