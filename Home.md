@@ -5,17 +5,17 @@ main pinwheel folder.
 
 # Veil Features
 
-- [Veil Events](Events.md)
-- [Shader Modifications](ShaderModification.md)
-- [Custom Shaders](Shader.md)
-- [Custom Framebuffers](Framebuffer.md)
-- [OpenCL](OpenCL.md)
-- [Post-Processing](PostProcessing.md)
-- [Animations](Animations.md)
-- [In-world Tooltips](InWorldTooltips.md)
-- [Colors](Colors.md)
-- [Easings](Easings.md)
-- [Poses and custom code-based Animations](Poses.md)
+- [Veil Events](Events)
+- [Shader Modifications](ShaderModification)
+- [Custom Shaders](Shader)
+- [Custom Framebuffers](Framebuffer)
+- [OpenCL](OpenCL)
+- [Post-Processing](PostProcessing)
+- [Animations](Animations)
+- [In-world Tooltips](InWorldTooltips)
+- [Colors](Colors)
+- [Easings](Easings)
+- [Poses and custom code-based Animations](Poses)
 
 [//]: # (# Helpers)
 
