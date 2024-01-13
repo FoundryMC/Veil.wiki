@@ -1,5 +1,3 @@
-# Veil Shader Support
-
 Veil adds a custom shader format that supports all OpenGl shader stages. It also has additional features that make
 shaders more data-driven.
 

@@ -1,5 +1,3 @@
-# OpenCL Support
-
 Veil includes a full OpenCL runtime pipeline for running general compute on different devices. Unlike Compute Shaders,
 OpenCL is not specific to the GPU and allows faster, more feature-rich compute programs.
 

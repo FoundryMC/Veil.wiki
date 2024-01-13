@@ -1,5 +1,3 @@
-# Framebuffer Json Documentation
-
 Framebuffers can be used globally with the `FramebufferManager`, and also with [post-processing](PostProcessing).
 Globally scoped framebuffers are located in the `framebuffers` folder in the resource pack. These can be used in
 post-processing to move data between stages, but there are also a few special framebuffer definitions.

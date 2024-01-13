@@ -1,5 +1,3 @@
-# Veil Shader Modifications
-
 Veil adds a custom "scripting language" for injecting into shader sources. This system is intended to adding small hooks
 to vanilla shaders to make changes without replacing the entire file.
 

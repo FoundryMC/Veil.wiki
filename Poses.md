@@ -1,5 +1,3 @@
-# Poses
-
 Veil provides a system that allows you to apply `ExtendedPose`s to players. The ideal usecase for this is for custom
 item using animations, but can be applied elsewhere. Extended poses contain 2 pose types - 3rd person and 1st person.
 Each pose type is given a different set of data:

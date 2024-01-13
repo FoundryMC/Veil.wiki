@@ -1,5 +1,3 @@
-# In-world Tooltips
-
 Veil provides a way to allocate an entity or block entity as `Tooltippable` by implementing the interface, which when
 looked at by the player, renders a tooltip on the screen or in-world. Tooltips are able to be defined server-side, but
 are client-prioritized, meaning client-sided changes will be what is displayed in the end.

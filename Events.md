@@ -1,5 +1,3 @@
-# Events
-
 Veil provides a basic event wrapper for Veil-specific events. The implementation subscribes to the Forge/Fabric events
 based on the platform currently running.
 

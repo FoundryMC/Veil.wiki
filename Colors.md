@@ -1,5 +1,3 @@
-# Colors
-
 Veil provides an expansive Color class, with a basic Filter system for said colors. The Color class itself contains a
 lot of utility methods, including methods to saturate, desaturate, lighten, darken, invert and mix colors. Colors can be
 created from RGB(A) float values, RGB(A) int values and RGBA hex values (including strings), and can be processed back
