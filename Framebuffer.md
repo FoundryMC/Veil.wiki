@@ -1,1 +1,172 @@
-> TODO
+# Framebuffer Json Documentation
+
+Framebuffers can be used globally with the `FramebufferManager`, and also with [post-processing](PostProcessing).
+Globally scoped framebuffers are located in the `framebuffers` folder in the resource pack. These can be used in
+post-processing to move data between stages, but there are also a few special framebuffer definitions.
+
+### Special Definitions
+
+- `veil:deferred` is used for drawing all opaque objects into the deferred renderer. This buffer is later passed into
+  the light shaders to create a fully lit image.
+
+- `veil:deferred_final` contains the fully lit opaque image
+
+- `transparent` has the forward-rendered transparent objects in the scene. This will have things like stained glass and
+  transparent particles rendered into it.
+- `veil:transparent_final` contains the fully lit transparent image
+
+_**NOTE: These definitions are only available when using the deferred pipeline**_
+
+# Format
+
+There is a short and long form of the buffer format. The short version only has 1 color buffer and an optional depth
+buffer. The long version allows full customization of all color buffers and an optional depth buffer. **There must be at
+least 1 color buffer!** It is not valid to have a depth-only framebuffer.
+
+### Long-Form
+
+```json5
+{
+  // Optional
+  // This is a MoLang expression
+  "width": "q.screen_width",
+  // Optional
+  // This is a MoLang expression
+  "height": "q.screen_height",
+  // Required
+  "color_buffers": [
+    {
+      // Optional
+      // "texture" or "render_buffer"
+      "type": "texture",
+      // Optional
+      // The OpenGL format to use
+      "format": "RGBA8",
+      // Optional
+      // The number of mipmaps for textures and samples for render buffers. This must be at least 0
+      "levels": 0,
+      // Optional
+      // Whether to use linear or nearest filtering
+      "linear": false,
+      // Optional
+      // The custom name to use when uploading this as a sampler to shaders
+      "name": "AwesomeColorBuffer"
+    }
+  ],
+  // See #Depth
+  "depth": ...,
+}
+```
+
+### Short-Form
+
+```json5
+{
+  // Optional
+  // This is a MoLang expression
+  "width": "q.screen_width",
+  // Optional
+  // This is a MoLang expression
+  "height": "q.screen_height",
+  // Optional
+  // "texture" or "render_buffer"
+  "type": "texture",
+  // Optional
+  // The OpenGL format to use
+  "format": "RGBA8",
+  // Optional
+  // The number of mipmaps for textures and samples for render buffers. This must be at least 0
+  "levels": 0,
+  // Optional
+  // Whether to use linear or nearest filtering
+  "linear": false,
+  // Optional
+  // The custom name to use when uploading this as a sampler to shaders
+  "name": "AwesomeColorBuffer",
+  // See #Depth
+  "depth": ...,
+}
+```
+
+### Depth
+
+Depth can either be a boolean to add a depth buffer, or a full attachment defintion
+
+```json5
+{
+  "depth": true
+}
+```
+
+**OR**
+
+```json5
+{
+  "depth": {
+    // Optional
+    // "texture" or "render_buffer"
+    "type": "texture",
+    // Optional
+    // The OpenGL format to use
+    "format": "DEPTH_COMPONENT",
+    // Optional
+    // The number of mipmaps for textures and samples for render buffers. This must be at least 0
+    "levels": 0,
+    // Optional
+    // Whether to use linear or nearest filtering
+    "linear": false,
+    // Optional
+    // The custom name to use when uploading this as a sampler to shaders
+    "name": "AwesomeDepthBuffer"
+  }
+}
+```
+
+# Notes
+
+All parameters in framebuffer definitions are optional to make it very easy to create new quick buffers. For example,
+the following is a valid framebuffer definition:
+
+```json
+{
+  "depth": true
+}
+```
+
+This creates a framebuffer the size of the window. It has a single color texture attachment using `RGBA8` and `0` mipmap
+levels. It also has a depth texture buffer using `DEPTH_COMPONENT24`.
+
+Setting `name` in a texture attachment will only add an alias binding. This means:
+
+```json
+{
+  "depth": true,
+  "color_buffers": [
+    {
+      "name": "AlbedoSampler",
+      "format": "RGBA8"
+    },
+    {
+      "name": "NormalSampler",
+      "format": "RGB16F"
+    },
+    {
+      "name": "MaterialSampler",
+      "format": "R16F"
+    },
+    {
+      "name": "EmissiveSampler",
+      "format": "RGBA8"
+    },
+    {
+      "name": "VanillaLightSampler",
+      "format": "RG8"
+    }
+  ]
+}
+```
+
+can reference `AlbedoSampler` with `uniform sampler2D AlbedoSampler` or `uniform sampler2D DiffuseSampler0`.
+
+`linear` and `name` only work for `texture` attachment types. Any other types ignore this parameter (since you can’t
+sample render buffers).
