@@ -20,14 +20,21 @@ code. See [glDispatchCompute](https://docs.gl/gl4/glDispatchCompute) for more in
 
 ### Syntax
 
-```json
+```json5
 {
+  // Optional
   "vertex": "modid:shaderid",
+  // Optional
   "tesselation_control": "modid:shaderid",
+  // Optional
   "tesselation_evaluation": "modid:shaderid",
+  // Optional
   "geometry": "modid:shaderid",
+  // Optional
   "fragment": "modid:shaderid",
+  // Optional
   "compute": "modid:shaderid",
+  // Optional
   "definitions": [
     "foo",
     "bar",
@@ -35,6 +42,7 @@ code. See [glDispatchCompute](https://docs.gl/gl4/glDispatchCompute) for more in
       "defaultValue": 4
     }
   ],
+  // Optional
   "textures": {
     "LocationTexture": "veil:textures/gui/item_shadow.png",
     "AlternateLocationTexture": {
@@ -44,6 +52,7 @@ code. See [glDispatchCompute](https://docs.gl/gl4/glDispatchCompute) for more in
     "ExampleFramebuffer": {
       "type": "framebuffer",
       "name": "veil:deferred",
+      // This is used to identify what color buffer to sample from
       "sampler": 4
     },
     "ExampleFramebufferColor": {
@@ -123,7 +132,7 @@ recompile when changed. They should be set to constants defined in Java code.
 
 ### Syntax
 
-```json
+```json5
 {
   "definitions": [
     "foo",
@@ -139,10 +148,10 @@ recompile when changed. They should be set to constants defined in Java code.
 
 `assets/veil/pinwheel/shaders/program/example.json`
 
-```json
+```json5
 {
-  "vertex": "example",
-  "fragment": "example",
+  "vertex": "veil:example",
+  "fragment": "veil:example",
   "definitions": [
     "example_definition"
   ]
@@ -214,7 +223,7 @@ See the [framebuffer documentation](Framebuffer) for more information.
 
 ### Syntax
 
-```json
+```json5
 {
   "textures": {
     "LocationTexture": "veil:textures/gui/item_shadow.png",

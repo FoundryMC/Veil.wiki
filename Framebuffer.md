@@ -127,7 +127,7 @@ Depth can either be a boolean to add a depth buffer, or a full attachment defint
 All parameters in framebuffer definitions are optional to make it very easy to create new quick buffers. For example,
 the following is a valid framebuffer definition:
 
-```json
+```json5
 {
   "depth": true
 }
@@ -138,7 +138,7 @@ levels. It also has a depth texture buffer using `DEPTH_COMPONENT24`.
 
 Setting `name` in a texture attachment will only add an alias binding. This means:
 
-```json
+```json5
 {
   "depth": true,
   "color_buffers": [
