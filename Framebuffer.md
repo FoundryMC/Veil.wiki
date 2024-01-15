@@ -41,6 +41,9 @@ least 1 color buffer!** It is not valid to have a depth-only framebuffer.
       // The OpenGL format to use
       "format": "RGBA8",
       // Optional
+      // The OpenGL data type to store the texture as
+      "dataType": "UNSIGNED_BYTE",
+      // Optional
       // The number of mipmaps for textures and samples for render buffers. This must be at least 0
       "levels": 0,
       // Optional
@@ -72,6 +75,9 @@ least 1 color buffer!** It is not valid to have a depth-only framebuffer.
   // Optional
   // The OpenGL format to use
   "format": "RGBA8",
+  // Optional
+  // The OpenGL data type to store the texture as
+  "dataType": "UNSIGNED_BYTE",
   // Optional
   // The number of mipmaps for textures and samples for render buffers. This must be at least 0
   "levels": 0,
@@ -108,6 +114,9 @@ Depth can either be a boolean to add a depth buffer, or a full attachment defint
     // The OpenGL format to use
     "format": "DEPTH_COMPONENT",
     // Optional
+    // The OpenGL data type to store the texture as
+    "dataType": "FLOAT",
+    // Optional
     // The number of mipmaps for textures and samples for render buffers. This must be at least 0
     "levels": 0,
     // Optional
@@ -121,6 +130,9 @@ Depth can either be a boolean to add a depth buffer, or a full attachment defint
 ```
 
 # Notes
+
+When using an integer or floating point format, make _**SURE**_ the data type is set appropriately. It may or may not
+work on some systems, but most drivers will refuse to draw into a buffer if the data type is mismatched!
 
 All parameters in framebuffer definitions are optional to make it very easy to create new quick buffers. For example,
 the following is a valid framebuffer definition:
