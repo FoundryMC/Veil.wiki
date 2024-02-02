@@ -3,6 +3,8 @@
 All veil resources should be located in the `assets/modid/pinwheel` folder. Specific assets are in sub-folders of the
 main pinwheel folder.
 
+The exception is Quasar particles, which are located in the `assets/modid/quasar` folder.
+
 # Veil Features
 
 - [Veil Events](Events)
