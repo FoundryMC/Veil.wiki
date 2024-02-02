@@ -9,6 +9,7 @@ main pinwheel folder.
 - [Shader Modifications](ShaderModification)
 - [Custom Shaders](Shader)
 - [Custom Framebuffers](Framebuffer)
+- [Render Type Stages](RenderTypeStage)
 - [OpenCL](OpenCL)
 - [Post-Processing](PostProcessing)
 - [Animations](Animations)
