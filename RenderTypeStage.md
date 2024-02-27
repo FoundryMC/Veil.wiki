@@ -68,6 +68,7 @@ public class RenderingClass {
 Veil implements the `RenderLevelStageEvent` for Fabric, but custom stage registration is not supported. This should be
 used as a last-resort to draw things that must be drawn at a specific time (for example, transparency). Fixed buffers
 should cover most cases.
+
 ### Example
 
 ```java
@@ -94,13 +95,69 @@ public class RenderingClass {
                 bufferSource.endBatch(COOL_CUSTOM_RENDER_TYPE);
             }
         });
-        
+
         // Fixed buffers and arbitrary drawing can be combined
         // Buffers defined to end after a specific event will always finish after the event fires
         VeilEventPlatform.INSTANCE.onVeilRegisterFixedBuffers(registry -> {
             // Fixed buffers can also be used to allow arbitrary drawing without ending the buffer
             registry.registerFixedBuffer(VeilRenderLevelStageEvent.Stage.AFTER_PARTICLES, CUSTOM_RENDER_TYPE);
         });
+    }
+}
+```
+
+# Layered Render Types
+
+Drawing the same mesh data with different render types is relatively expensive in Vanilla Minecraft. Veil adds a system
+that draws the buffer once and re-uses the data with different render settings at the same time.
+
+### Example
+
+```java
+import com.mojang.blaze3d.vertex.PoseStack;
+import foundry.veil.api.client.render.VeilRenderType;
+import net.minecraft.client.model.SpiderModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.monster.Spider;
+import org.jetbrains.annotations.Nullable;
+
+public class CoolSpiderEntityRenderer extends LivingEntityRenderer<? extends Spider, SpiderModel<?>> {
+
+    private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("veil", "textures/entity/spider/base.png");
+    private static final ResourceLocation ARMOR_TEXTURE = new ResourceLocation("veil", "textures/entity/spider/red_armor.png");
+    private static final ResourceLocation SPOT_TEXTURE = new ResourceLocation("veil", "textures/entity/spider/spot0.png");
+
+    private static final RenderType COOL_RENDER_TYPE = VeilRenderType.layered(
+            RenderType.entityCutoutNoCull(BASE_TEXTURE),
+            RenderType.entityCutoutNoCull(ARMOR_TEXTURE),
+            RenderType.entityCutoutNoCull(SPOT_TEXTURE));
+
+    public CoolSpiderEntityRenderer(EntityRendererProvider.Context ctx) {
+        super(ctx, new SpiderModel<>(ctx.bakeLayer(ModelLayers.SPIDER)), 1.0F);
+    }
+
+    @Override
+    protected @Nullable RenderType getRenderType(Spider spider, boolean visible, boolean translucent, boolean glowing) {
+        ResourceLocation textureLocation = this.getTextureLocation(spider);
+        if (translucent) {
+            return RenderType.itemEntityTranslucentCull(textureLocation);
+        } else if (visible) {
+            // This will draw all parts without having to re-draw the entire model
+            return COOL_RENDER_TYPE;
+        } else {
+            return glowing ? RenderType.outline(textureLocation) : null;
+        }
+    }
+
+    // In this example, the base texture will be used for glowing and semi-visible entities
+    @Override
+    public ResourceLocation getTextureLocation(Spider spider) {
+        return BASE_TEXTURE;
     }
 }
 ```
