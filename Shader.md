@@ -114,9 +114,77 @@ vec3 bar(vec4 color) {
 }
 ```
 
+# Uniforms
+
+Unlike vanilla shaders, no extra work is required to add uniforms to shaders. They will automatically be detected by
+name when the methods in the shader are called.
+
+Custom post-shader uniforms can be added by uploading uniforms during the `VeilPostProcessingEvent.Pre` event.
+
+### Example
+
+```java
+import com.mojang.blaze3d.vertex.PoseStack;
+import foundry.veil.Veil;
+import foundry.veil.api.client.render.VeilRenderSystem;
+import foundry.veil.api.client.render.shader.program.ShaderProgram;
+import net.minecraft.resources.ResourceLocation;
+import org.joml.Matrix4f;
+
+public class RenderClass {
+
+    private static final ResourceLocation CUSTOM_SHADER = Veil.veilPath("test_shader");
+
+    public static void render(PoseStack stack, MultiBufferSource source, float partialTicks) {
+        VeilRenderSystem.setShader(CUSTOM_SHADER);
+
+        ShaderProgram shader = VeilRenderSystem.getShader();
+        if (shader == null) {
+            // This just prints an error in console if the shader couldn't be found
+            VeilRenderSystem.throwShaderError();
+            return;
+        }
+
+        Matrix4f mat = new Matrix4f();
+        mat.ortho(0, 10, 10, 0, 0.3F, 100.0F, false);
+        shader.setFloat("CustomValue", 42);
+        shader.setMatrix("SomeMatrix", mat);
+
+        shader.bind();
+        // rendering code here
+        ShaderProgram.unbind();
+    }
+}
+```
+
+### Post-Processing Example
+
+```java
+import foundry.veil.api.client.render.VeilRenderSystem;
+import foundry.veil.api.client.render.shader.program.ShaderProgram;
+
+public class MainModClass {
+
+    private static final ResourceLocation CUSTOM_POST_PIPELINE = Veil.veilPath("test_pipeline");
+    private static final ResourceLocation CUSTOM_POST_SHADER = Veil.veilPath("test_post_shader");
+
+    public MainModClass() {
+        // This works for pipeline-specific uniforms
+        VeilEventPlatform.INSTANCE.preVeilPostProcessing((pipelineName, pipeline, context) -> {
+            if (CUSTOM_POST_PIPELINE.equals(pipelineName)) {
+                ShaderProgram shader = context.getShader(CUSTOM_POST_SHADER);
+                if (shader != null) {
+                    shader.setFloat("SecretToLife", 42);
+                }
+            }
+        });
+    }
+}
+```
+
 # Definitions
 
-This allows shaders to use flags specified in Java code. Values can be defined by
+Definitions allow shaders to use flags specified in Java code. Values can be defined by
 calling `VeilRenderSystem.renderer().getDefinitions().define()`. Any shader that depends on a value will be
 automatically recompiled when the value updates or is removed. Each definition is inserted as a `#define name value` in
 shader code at the top of the file.
