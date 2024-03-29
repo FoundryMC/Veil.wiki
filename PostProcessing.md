@@ -52,6 +52,8 @@ regular [Framebuffer Reference](Framebuffer#Reference) rules apply. This paramet
 the shader uniforms `DiffuseSampler0`-`DiffuseSampler#`, where `#` is the maximum color buffer ID of the framebuffer.
 It also sets `DiffuseDepthSampler` if the framebuffer has a depth buffer.
 
+Any buffers with a custom name defined will also have the shader uniform of the same name updated.
+
 ### Stage Types
 
 Blit is the most basic type that simply draws a quad to the screen with the specified shader.
@@ -97,23 +99,27 @@ for a shader in this stage.
 }
 ```
 
-Mask is sets the color and depth write state for all subsequent stages.
+Mask is sets the color and depth write state for all subsequent stages. By default, post-processing stages have color
+write enabled and depth write disabled.
+
+**_NOTE:_** When depth write is enabled, make sure to write depth values with `gl_FragDepth`. Otherwise, the depth
+buffer will be filled with 0.5.
 
 ```json5
 {
   "type": "veil:mask",
   // Optional
   // Whether to write into the red channel
-  "red": false,
+  "red": true,
   // Optional
   // Whether to write into the green channel
-  "green": false,
+  "green": true,
   // Optional
   // Whether to write into the blue channel
-  "blue": false,
+  "blue": true,
   // Optional
   // Whether to write into the alpha channel
-  "alpha": false,
+  "alpha": true,
   // Optional
   // Whether to write into the depth buffer
   "depth": false

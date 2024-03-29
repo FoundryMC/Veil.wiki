@@ -9,11 +9,11 @@ post-processing to move data between stages, but there are also a few special fr
 
 - `veil:deferred_final` contains the fully lit opaque image
 
-- `transparent` has the forward-rendered transparent objects in the scene. This will have things like stained glass and
-  transparent particles rendered into it.
+- `veil:transparent` has the forward-rendered transparent objects in the scene. This will have things like stained glass
+  and transparent particles rendered into it.
 - `veil:transparent_final` contains the fully lit transparent image
 
-_**NOTE: These definitions are only available when using the deferred pipeline**_
+_**NOTE: These framebuffers are only available when using the deferred pipeline**_
 
 # Format
 
@@ -94,7 +94,7 @@ least 1 color buffer!** It is not valid to have a depth-only framebuffer.
 
 ### Depth
 
-Depth can either be a boolean to add a depth buffer, or a full attachment defintion
+Depth can either be a boolean to add a depth buffer, or a full attachment definition.
 
 ```json5
 {
@@ -144,7 +144,7 @@ the following is a valid framebuffer definition:
 ```
 
 This creates a framebuffer the size of the window. It has a single color texture attachment using `RGBA8` and `0` mipmap
-levels. It also has a depth texture buffer using `DEPTH_COMPONENT24`.
+levels. It also has a depth texture buffer using `DEPTH_COMPONENT`.
 
 Setting `name` in a texture attachment will only add an alias binding. This means:
 
@@ -176,7 +176,13 @@ Setting `name` in a texture attachment will only add an alias binding. This mean
 }
 ```
 
-can reference `AlbedoSampler` with `uniform sampler2D AlbedoSampler` or `uniform sampler2D DiffuseSampler0`.
+can reference `AlbedoSampler` in the shader. For example:
+
+```glsl
+// Both of these reference the same texture
+uniform sampler2D DiffuseSampler0;
+uniform sampler2D AlbedoSampler;
+```
 
 `linear` and `name` only work for `texture` attachment types. Any other types ignore this parameter (since you can’t
 sample render buffers).
