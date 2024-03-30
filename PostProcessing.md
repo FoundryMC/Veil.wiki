@@ -99,7 +99,7 @@ for a shader in this stage.
 }
 ```
 
-Mask is sets the color and depth write state for all subsequent stages. By default, post-processing stages have color
+Mask is sets the color and depth write state for all later stages. By default, post-processing stages have color
 write enabled and depth write disabled.
 
 **_NOTE:_** When depth write is enabled, make sure to write depth values with `gl_FragDepth`. Otherwise, the depth
@@ -123,6 +123,17 @@ buffer will be filled with 0.5.
   // Optional
   // Whether to write into the depth buffer
   "depth": false
+}
+```
+
+Depth func sets the depth write function for all later stages. See
+the [OpenGL Documentation](https://docs.gl/gl4/glDepthFunc) for more details on depth functions.
+
+```json5
+{
+  "type": "veil:depth_function",
+  // The function to use. The initial value is ALWAYS
+  "function": "ALWAYS"
 }
 ```
 
