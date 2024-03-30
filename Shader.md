@@ -136,19 +136,13 @@ public class RenderClass {
     private static final ResourceLocation CUSTOM_SHADER = Veil.veilPath("test_shader");
 
     public static void render(PoseStack stack, MultiBufferSource source, float partialTicks) {
-        VeilRenderSystem.setShader(CUSTOM_SHADER);
-
-        ShaderProgram shader = VeilRenderSystem.getShader();
+        ShaderProgram shader = VeilRenderSystem.setShader(CUSTOM_SHADER);
         if (shader == null) {
-            // This just prints an error in console if the shader couldn't be found
-            VeilRenderSystem.throwShaderError();
             return;
         }
 
-        Matrix4f mat = new Matrix4f();
-        mat.ortho(0, 10, 10, 0, 0.3F, 100.0F, false);
-        shader.setFloat("CustomValue", 42);
-        shader.setMatrix("SomeMatrix", mat);
+        shader.setFloat("CustomValue", 37.2F);
+        shader.setMatrix("CustomProjection", new Matrix4f().ortho(0, 10, 10, 0, 0.3F, 100.0F, false));
 
         shader.bind();
         // rendering code here
@@ -174,7 +168,7 @@ public class MainModClass {
             if (CUSTOM_POST_PIPELINE.equals(pipelineName)) {
                 ShaderProgram shader = context.getShader(CUSTOM_POST_SHADER);
                 if (shader != null) {
-                    shader.setFloat("SecretToLife", 42);
+                    shader.setInt("Secret", 42);
                 }
             }
         });
