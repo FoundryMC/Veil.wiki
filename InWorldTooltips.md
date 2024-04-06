@@ -21,7 +21,7 @@ player. For entities, it will just use their position. This has issues with enti
 
 ### Color Themes
 
-Color Themes are another part of the Veil library. Find out more about them here.
+Color Themes are another part of the Veil library. Find out more about them [here](https://github.com/FoundryMC/Veil/wiki/Colors#themes).
 
 ## Item Tooltip Data Holders
 
