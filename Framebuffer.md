@@ -31,6 +31,9 @@ least 1 color buffer!** It is not valid to have a depth-only framebuffer.
   // Optional
   // This is a MoLang expression
   "height": "q.screen_height",
+  // Optional
+  // Whether the buffer should be automatically cleared at the start of every frame
+  "autoClear": true,
   // Required
   "color_buffers": [
     {
@@ -69,6 +72,9 @@ least 1 color buffer!** It is not valid to have a depth-only framebuffer.
   // Optional
   // This is a MoLang expression
   "height": "q.screen_height",
+  // Optional
+  // Whether the buffer should be automatically cleared at the start of every frame
+  "autoClear": true,
   // Optional
   // "texture" or "render_buffer"
   "type": "texture",
