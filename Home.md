@@ -23,7 +23,9 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf("foundry.veil:Veil-forge-${project.minecraft_version}:${project.veil_version}") { transitive = false }
+    implementation fg.deobf("foundry.veil:Veil-forge-${project.minecraft_version}:${project.veil_version}") {
+        exclude group: "maven.modrinth"
+    }
 }
 ```
 
@@ -38,7 +40,9 @@ repositories {
 }
 
 dependencies {
-    modImplementation("foundry.veil:Veil-fabric-${project.minecraft_version}:${project.veil_version}") { transitive = false }
+    modImplementation("foundry.veil:Veil-fabric-${project.minecraft_version}:${project.veil_version}") {
+        exclude group: "maven.modrinth"
+    }
 }
 ```
 
@@ -53,7 +57,9 @@ repositories {
 }
 
 dependencies {
-    implementation("foundry.veil:Veil-common-${project.minecraft_version}:${project.veil_version}") { transitive = false }
+    implementation("foundry.veil:Veil-common-${project.minecraft_version}:${project.veil_version}") {
+        exclude group: "maven.modrinth"
+    }
 }
 ```
 
