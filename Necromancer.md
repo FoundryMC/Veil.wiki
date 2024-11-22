@@ -2,7 +2,7 @@ Veil includes an animation API, named Necromancer. Necromancer provides a framew
 
 # Skeleton
 
-`Skeleton`s are the basis of Necromancer, acting as a container for `Bone`s. Skeletons do very little on their own - they require a `Skin` to be rendered, and an `Animator` to be puppeteered.
+Skeletons are the basis of Necromancer, acting as a container for `Bone`s. Skeletons do very little on their own - they require a `Skin` to be rendered, and an `Animator` to be puppeteered.
 
 Skeletons only have their animation data calculated each tick, and the bones automatically interpolate between these values. Support is planned for variable update times, depending on entity distance and performance.
 
