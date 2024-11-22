@@ -1,4 +1,4 @@
-Veil includes an animation API, named Necromancer. Necromancer provides a framework for entity models and animations, with a focus on a procedural workflow.
+Veil includes an animation API, named Necromancer. Necromancer provides a framework for models and animations, with a focus on a procedural workflow.
 
 # Skeleton
 
@@ -104,7 +104,7 @@ Skins are laid atop Skeletons, and are what is actually drawn to the screen. Cur
 
 ## SkeletonParent
 
-SkeletonParent is an interface, providing functionality to attaching a skeleton to an Entity (support for block entities is also planned.) When implemented by an entity, Necromancer will _automatically_ attach a Skeleton and Animator, generated using the factories specified in the entity's NecromancerEntityRenderer.
+`SkeletonParent` is an interface, providing functionality for attaching a skeleton to an Entity (support for block entities is also planned.) When implemented by an entity, Necromancer will _automatically_ attach a Skeleton and Animator, generated using the factories specified in the entity's NecromancerEntityRenderer.
 
 ## NecromancerEntityRenderer
 
