@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf("foundry.veil:Veil-forge-${project.minecraft_version}:${project.veil_version}") {
+    implementation fg.deobf("foundry.veil:veil-forge-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
     }
 }
@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    modImplementation("foundry.veil:Veil-fabric-${project.minecraft_version}:${project.veil_version}") {
+    modImplementation("foundry.veil:veil-fabric-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
     }
 }
@@ -57,7 +57,7 @@ repositories {
 }
 
 dependencies {
-    implementation("foundry.veil:Veil-common-${project.minecraft_version}:${project.veil_version}") {
+    implementation("foundry.veil:veil-common-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
     }
 }
@@ -69,6 +69,7 @@ dependencies {
 - [Shader Modifications](ShaderModification)
 - [Custom Shaders](Shader)
 - [Custom Framebuffers](Framebuffer)
+- [Data-Driven Render Types](CustomRenderType)
 - [Render Type Stages](RenderTypeStage)
 - [OpenCL](OpenCL)
 - [Post-Processing](PostProcessing)
