@@ -204,7 +204,7 @@ Valid modes:
 
 ```json5
 {
-  "type": "veil:transparency",
+  "type": "minecraft:transparency",
   // Required
   "mode": "formatting_string",
 }
@@ -227,7 +227,7 @@ Valid modes:
 
 ```json5
 {
-  "type": "veil:depth_test",
+  "type": "minecraft:depth_test",
   // Required
   "mode": "formatting_string",
 }
@@ -246,7 +246,7 @@ Valid faces:
 
 ```json5
 {
-  "type": "veil:cull",
+  "type": "minecraft:cull",
   // Required
   "face": "formatting_string",
 }
@@ -258,7 +258,7 @@ Enables/disables the lightmap texture. By default, this layer enables the lightm
 
 ```json5
 {
-  "type": "veil:lightmap",
+  "type": "minecraft:lightmap",
   // Optional
   "enabled": true,
 }
@@ -270,7 +270,7 @@ Enables/disables the overlay texture. By default, this layer enables the overlay
 
 ```json5
 {
-  "type": "veil:overlay",
+  "type": "minecraft:overlay",
   // Optional
   "enabled": true,
 }
@@ -289,7 +289,7 @@ Valid modes:
 
 ```json5
 {
-  "type": "veil:layering",
+  "type": "minecraft:layering",
   // Optional
   "mode": "polygon_offset",
 }
@@ -302,7 +302,7 @@ framebuffer created.
 
 ```json5
 {
-  "type": "veil:output",
+  "type": "minecraft:output",
   // Required
   "framebuffer": "formatting_string",
 }
@@ -314,7 +314,7 @@ Sets the value of `TextureMatrix` in the shader to a scrolling UV coordinate for
 
 ```json5
 {
-  "type": "veil:texturing",
+  "type": "minecraft:texturing",
   // Required
   "scale": 1,
 }
@@ -326,7 +326,7 @@ Sets the flags to draw into the color and depth buffers.
 
 ```json5
 {
-  "type": "veil:write_mask",
+  "type": "minecraft:write_mask",
   // Optional
   "color": true,
   // Optional
@@ -340,7 +340,7 @@ Sets the width of lines when rendering. If `width` is not specified, the window 
 
 ```json5
 {
-  "type": "veil:line",
+  "type": "minecraft:line",
   // Optional
   "width": 42,
 }
@@ -372,7 +372,7 @@ Valid operations:
 
 ```json5
 {
-  "type": "veil:color_logic",
+  "type": "minecraft:color_logic",
   // Required
   "operation": "formatting_string",
 }
