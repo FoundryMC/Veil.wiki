@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf("foundry.veil:veil-neoforge-${project.minecraft_version}:${project.veil_version}") {
+    implementation("foundry.veil:veil-neoforge-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
     }
 }
