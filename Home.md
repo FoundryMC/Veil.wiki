@@ -12,7 +12,7 @@ The exception is Quasar particles, which are located in the `assets/modid/quasar
 The latest version can be found in the Veil [README](https://github.com/FoundryMC/Veil/blob/1.20/README.md) or
 directly from [Jared's Maven](https://maven.blamejared.com/foundry/veil/).
 
-### Forge
+### Neoforge
 
 ```groovy
 repositories {
@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf("foundry.veil:veil-forge-${project.minecraft_version}:${project.veil_version}") {
+    implementation fg.deobf("foundry.veil:veil-neoforge-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
     }
 }
