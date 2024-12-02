@@ -2,19 +2,6 @@ Framebuffers can be used globally with the `FramebufferManager`, and also with [
 Globally scoped framebuffers are located in the `framebuffers` folder in the resource pack. These can be used in
 post-processing to move data between stages, but there are also a few special framebuffer definitions.
 
-### Special Definitions
-
-- `veil:deferred` is used for drawing all opaque objects into the deferred renderer. This buffer is later passed into
-  the light shaders to create a fully lit image.
-
-- `veil:deferred_final` contains the fully lit opaque image
-
-- `veil:transparent` has the forward-rendered transparent objects in the scene. This will have things like stained glass
-  and transparent particles rendered into it.
-- `veil:transparent_final` contains the fully lit transparent image
-
-_**NOTE: These framebuffers are only available when using the deferred pipeline**_
-
 # Format
 
 There is a short and long form of the buffer format. The short version only has 1 color buffer and an optional depth
