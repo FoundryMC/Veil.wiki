@@ -7,6 +7,7 @@ Skeletons are the basis of Necromancer, acting as a container for `Bone`s. Skele
 Skeletons only have their animation data calculated each tick, and the bones automatically interpolate between these values. Support is planned for variable update times, depending on entity distance and performance.
 
 Skeletons may have their bones initialized in the constructor, though they may also be added dynamically if needed.
+The `buildRoots()` function should be called after adding bones!
 
 An example Skeleton class:
 
