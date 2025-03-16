@@ -25,6 +25,7 @@ repositories {
 dependencies {
     implementation("foundry.veil:veil-neoforge-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
     }
 }
 ```
@@ -42,6 +43,7 @@ repositories {
 dependencies {
     modImplementation("foundry.veil:veil-fabric-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
     }
 }
 ```
@@ -59,6 +61,7 @@ repositories {
 dependencies {
     implementation("foundry.veil:veil-common-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
     }
 }
 ```
@@ -71,10 +74,8 @@ dependencies {
 - [Custom Framebuffers](Framebuffer)
 - [Data-Driven Render Types](CustomRenderType)
 - [Render Type Stages](RenderTypeStage)
-- [OpenCL](OpenCL)
 - [Post-Processing](PostProcessing)
 - [Animations](Animations)
-- [In-world Tooltips](InWorldTooltips)
 - [Colors](Colors)
 - [Easings](Easings)
 - [Poses and custom code-based Animations](Poses)
