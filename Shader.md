@@ -1,20 +1,14 @@
-Veil adds a custom shader format that supports all OpenGl shader stages. It also has additional features that make
-shaders more data-driven.
+Veil adds a custom shader format that supports all OpenGl shader stages. It also has additional features that make shaders more data-driven.
 
 # Defining Shaders
 
-Shader programs are located in `assets/modid/pinwheel/shaders/program`. These are used as actual shader programs that
-can be used during runtime.
+Shader programs are located in `assets/modid/pinwheel/shaders/program`. These are used as actual shader programs that can be used during runtime.
 
-Shader includes are located in `assets/modid/pinwheel/shaders/include`. These are glsl source files, but they cannot be
-used as programs. Instead, they can be referenced in shader programs to share code between multiple shader programs.
+Shader includes are located in `assets/modid/pinwheel/shaders/include`. These are glsl source files, but they cannot be used as programs. Instead, they can be referenced in shader programs to share code between multiple shader programs.
 
 # Programs
 
-Shader programs define what shader stages should be used, what definitions to have, and what textures to bind. Compute
-shaders are
-supported, but must be called from Java
-code. See [glDispatchCompute](https://docs.gl/gl4/glDispatchCompute) for more information.
+Shader programs define what shader stages should be used, what definitions to have, and what textures to bind. Compute shaders are supported, but must be called from Java code. See [glDispatchCompute](https://docs.gl/gl4/glDispatchCompute) for more information.
 
 ### Syntax
 
@@ -59,7 +53,10 @@ code. See [glDispatchCompute](https://docs.gl/gl4/glDispatchCompute) for more in
     },
     "ExampleFramebufferDepth": {
       "type": "framebuffer",
-      "name": "veil:deferred:depth"
+      "name": "veil:deferred:depth",
+      "filter": {
+	    ...
+      }
     }
   }
 }
@@ -333,5 +330,28 @@ out vec4 fragColor;
 
 void main() {
     fragColor = texture(CustomTexture, texCoord);
+}
+```
+
+## Texture Filters
+All textures can have their sampling parameters specified on a per-definition basis. If specified, this overrides any parameters specified by the OpenGL texture object.
+
+### Syntax
+```json5
+"textures": {
+  "TextureName": {
+    "type": "location",
+    "location": "minecraft:textures/atlas/particles.png",
+    "filter": {
+      "blur": false, // Whether the texture should use linear or nearest filtering
+      "mipmap": false, // Whether the texture should use mipmaps
+      "anisotropy": 1.0, // The maximum allowed level of "anisotropy". Any value > 1 enables anisotropic filtering (https://en.wikipedia.org/wiki/Anisotropic_filtering)
+      "compareFunction": "never|always|less|lequal|equal|not_equal|gequal|greater", // Optional parameter. Indicates the type of depth comparison to make if a depth texture. Mostly used for shadow-mapping to allow correct interpolation when using blur (https://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexParameter.xhtml)
+      "wrapX|wrapY|wrapZ": "repeat|clamp_to_edge|clamp_to_border|mirrored_repeat|mirror_clamp_to_edge", // Default is repeat. Indicates how the texture should be sampled if the texture coordinates fall outside the range of 0 to 1 (for X/Y/Z S/T/R respectively)
+      "borderColor": "0xFF000000", // Custom color when using clamp_to_border,
+      "borderType": "float|int|uint", // Must be set when using an integer texture
+      "seamless": false // Specifies cubemap textures to be sampled as seamless textures
+    }
+  }
 }
 ```

@@ -1,12 +1,9 @@
 Framebuffers can be used globally with the `FramebufferManager`, and also with [post-processing](PostProcessing).
-Globally scoped framebuffers are located in the `framebuffers` folder in the resource pack. These can be used in
-post-processing to move data between stages, but there are also a few special framebuffer definitions.
+Globally scoped framebuffers are located in the `framebuffers` folder in the resource pack. These can be used in post-processing to move data between stages.
 
 # Format
 
-There is a short and long form of the buffer format. The short version only has 1 color buffer and an optional depth
-buffer. The long version allows full customization of all color buffers and an optional depth buffer. **There must be at
-least 1 color buffer!** It is not valid to have a depth-only framebuffer.
+There is a short and long form of the buffer format. The short version only has 1 color buffer and an optional depth buffer. The long version allows full customization of all color buffers and an optional depth buffer. **There must be at least 1 color buffer!** It is not valid to have a depth-only framebuffer.
 
 ### Long-Form
 
@@ -30,9 +27,6 @@ least 1 color buffer!** It is not valid to have a depth-only framebuffer.
       // Optional
       // The OpenGL format to use
       "format": "RGBA8",
-      // Optional
-      // The OpenGL data type to store the texture as
-      "dataType": "UNSIGNED_BYTE",
       // Optional
       // The number of mipmaps for textures and samples for render buffers. This must be at least 0
       "levels": 0,
@@ -69,9 +63,6 @@ least 1 color buffer!** It is not valid to have a depth-only framebuffer.
   // The OpenGL format to use
   "format": "RGBA8",
   // Optional
-  // The OpenGL data type to store the texture as
-  "dataType": "UNSIGNED_BYTE",
-  // Optional
   // The number of mipmaps for textures and samples for render buffers. This must be at least 0
   "levels": 0,
   // Optional
@@ -106,9 +97,6 @@ Depth can either be a boolean to add a depth buffer, or a full attachment defini
     // Optional
     // The OpenGL format to use
     "format": "DEPTH_COMPONENT",
-    // Optional
-    // The OpenGL data type to store the texture as
-    "dataType": "FLOAT",
     // Optional
     // The number of mipmaps for textures and samples for render buffers. This must be at least 0
     "levels": 0,
