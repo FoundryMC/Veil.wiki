@@ -25,6 +25,7 @@ repositories {
 dependencies {
     implementation("foundry.veil:veil-neoforge-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
     }
 }
 ```
@@ -42,6 +43,7 @@ repositories {
 dependencies {
     modImplementation("foundry.veil:veil-fabric-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
     }
 }
 ```
@@ -59,6 +61,7 @@ repositories {
 dependencies {
     implementation("foundry.veil:veil-common-${project.minecraft_version}:${project.veil_version}") {
         exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
     }
 }
 ```
