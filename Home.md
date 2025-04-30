@@ -69,6 +69,7 @@ dependencies {
 # Veil Features
 
 - [Veil Events](Events)
+- [Better Vertex Buffers](VertexArray)
 - [Shader Modifications](ShaderModification)
 - [Custom Shaders](Shader)
 - [Custom Framebuffers](Framebuffer)

@@ -297,8 +297,7 @@ Valid modes:
 
 ### Output
 
-The framebuffer to draw the result of this render into. The `framebuffer` field is the name of any transparency or veil
-framebuffer created.
+The framebuffer to draw the result of this render into. The `framebuffer` field is the name of any transparency or created veil framebuffer.
 
 ```json5
 {
@@ -348,8 +347,7 @@ Sets the width of lines when rendering. If `width` is not specified, the window 
 
 ### Color Logic
 
-Enables OpenGL color logic with the specified operation. In Vanilla MC this is used for making the text selection in
-GUIs an inverted color (or_reverse).
+Enables OpenGL color logic with the specified operation. In Vanilla MC this is used for making the text selection in GUIs an inverted color (or_reverse).
 
 Valid operations:
 
