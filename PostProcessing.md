@@ -147,3 +147,57 @@ textures that can be referenced in all child shaders.
 All framebuffers created in this pipeline are considered temporary and only accessible from this pipeline. To access a
 framebuffer between pipelines, use the `framebuffers` folder to define global framebuffers. Framebuffers defined here
 have the same format as [global framebuffers](Framebuffer).
+
+## Fog Example
+`assets/example/pinwheel/post/example.json`
+```json5
+{  
+  "stages": [  
+    {  
+      "type": "veil:blit",
+      "shader": "example:test_shader", // My custom shader
+      "in": "minecraft:main"
+    }  
+  ]  
+}
+```
+`assets/example/pinwheel/shaders/program/test_shader.json`
+```json5
+{  
+  "vertex": "veil:blit_screen", // This should almost always be veil:blit_screen
+  "fragment": "example:test_shader"  
+}
+```
+`assets/example/pinwheel/shaders/program/test_shader.fsh`
+```glsl
+#include veil:fog  
+#include veil:space_helper  
+
+// The first color attachment from `in`
+uniform sampler2D DiffuseSampler0;  
+// The depth attachment from `in`
+uniform sampler2D DiffuseDepthSampler;  
+  
+const float FogStart = -10;  
+const float FogEnd = 40;  
+uniform vec4 FogColor;  
+uniform int FogShape;  
+  
+in vec2 texCoord;  
+  
+out vec4 fragColor;  
+  
+void main() {  
+	// Sample from the screen
+    vec4 baseColor = texture(DiffuseSampler0, texCoord);
+    // Sample from the depth texture
+    float depthSample = texture(DiffuseDepthSampler, texCoord).r;  
+    // Calculate the camera-relative position
+    vec3 pos = screenToLocalSpace(texCoord, depthSample).xyz;  
+
+	// For fog, find the distance from the player
+    float vertexDistance = fog_distance(pos, FogShape);  
+    // Output the mixed fog with the vanilla fog equation
+    fragColor = linear_fog(baseColor, vertexDistance, FogStart, FogEnd, FogColor);  
+}
+```
