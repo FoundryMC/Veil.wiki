@@ -1,7 +1,5 @@
 # Overview
 
-Most Veil featuures can
-
 All veil resources should be located in the `assets/modid/pinwheel` folder. Specific assets are in subfolders of the
 main pinwheel folder.
 
@@ -71,6 +69,7 @@ dependencies {
 - [Veil Events](Events)
 - [Better Vertex Buffers](VertexArray)
 - [Shader Modifications](ShaderModification)
+- [Dynamic Buffers](DynamicBuffer.md)
 - [Custom Shaders](Shader)
 - [Custom Framebuffers](Framebuffer)
 - [Data-Driven Render Types](CustomRenderType)

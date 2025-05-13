@@ -262,7 +262,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 public class Foo {
 
     public void render() {
-        RenderSystem.setShaderTexture(0, new ResourceLocation(InventoryMenu.BLOCK_ATLAS));
+        RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
     }
 }
 ```
