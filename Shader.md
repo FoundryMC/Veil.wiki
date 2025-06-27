@@ -288,6 +288,11 @@ See the [framebuffer documentation](Framebuffer) for more information.
       "type": "location",
       "location": "minecraft:textures/atlas/particles.png"
     },
+    "CubemapTexture": {
+      "type": "location",
+      "type": "cubemap"
+      "location": "veil:textures/somecubemap.png"
+    },
     "ExampleFramebuffer": {
       "type": "framebuffer",
       "name": "veil:deferred",
